@@ -347,7 +347,7 @@
 
   // ---------- Optional full-screen album gallery ----------
   function initializeAlbumGallery() {
-    const sourcePhotos = Array.from(document.querySelectorAll("figure.frame > img"));
+    let sourcePhotos = Array.from(document.querySelectorAll("figure.frame > img"));
     if (
       sourcePhotos.length === 0 ||
       typeof HTMLDialogElement === "undefined" ||
@@ -418,9 +418,27 @@
       if (!name) throw new Error("Album title could not be found.");
       const nav = doc.querySelector('nav[aria-label="Album navigation"]');
       const items = Array.from(nav?.children || []);
+      const main = doc.querySelector("main.wrap");
+      if (!main || !main.querySelector(".meta")) throw new Error("Album page is missing.");
+      const background = main.cloneNode(true);
+      // Resolve relative image and navigation URLs against their own album.
+      background.querySelectorAll("[src], [href]").forEach(function (node) {
+        for (const attr of ["src", "href"]) {
+          if (node.hasAttribute(attr)) {
+            node.setAttribute(attr, new URL(node.getAttribute(attr), albumUrl).href);
+          }
+        }
+      });
+      const metadata = Array.from(doc.head.querySelectorAll(
+        'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]'
+      )).map(function (node) { return node.cloneNode(true); });
       return {
         name,
         images,
+        url: albumUrl,
+        background,
+        pageTitle: doc.title,
+        metadata,
         previous: getAlbumLink(items[0], albumUrl),
         next: getAlbumLink(items[items.length - 1], albumUrl)
       };
@@ -436,7 +454,9 @@
     }
 
     const albumCache = new Map([[originUrl, originalAlbum]]);
-    let activeAlbum = originalAlbum;
+    let pageAlbum = originalAlbum;
+    let activeAlbum = pageAlbum;
+    let albumRequest = 0;
     let index = 0;
     let loading = false;
     let sourceFocus = null;
@@ -562,9 +582,40 @@
       preloadNeighbor(index + 1);
     }
 
+    function switchBackground(album) {
+      const currentMain = document.querySelector("main.wrap");
+      const nextMain = document.importNode(album.background, true);
+      // Change history without navigating or destroying the open dialog.
+      if (window.location.href !== album.url) {
+        window.history.pushState(null, "", album.url);
+      }
+      currentMain.replaceWith(nextMain);
+      document.title = album.pageTitle;
+      document.head.querySelectorAll(
+        'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]'
+      ).forEach(function (node) { node.remove(); });
+      album.metadata.forEach(function (node) {
+        document.head.append(document.importNode(node, true));
+      });
+      pageAlbum = album;
+      sourcePhotos = Array.from(nextMain.querySelectorAll("figure.frame > img"));
+      bindSourcePhotos();
+      initializeThemeControls();
+      sourceFocus = sourcePhotos[0];
+      // The new album starts at its header, including when the modal closes.
+      scrollBeforeOpen = { x: 0, y: 0 };
+      window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+    }
+
+    // Browser Back/Forward should follow album history, not leave a stale DOM.
+    window.addEventListener("popstate", function () {
+      if (window.location.href !== pageAlbum.url) window.location.reload();
+    });
+
     async function changeAlbum(destination) {
       if (!destination || loading) return;
       loading = true;
+      const request = ++albumRequest;
       layout.setAttribute("aria-busy", "true");
       status.textContent = "Opening " + destination.name + "…";
       status.hidden = false;
@@ -578,22 +629,27 @@
           album = parseAlbum(doc, response.url || destination.url);
           albumCache.set(destination.url, album);
         }
+        if (request !== albumRequest || !dialog.open) return;
+        switchBackground(album);
         activeAlbum = album;
         updateView(0);
-        close.focus();
+        close.focus({ preventScroll: true });
       } catch (error) {
+        if (request !== albumRequest || !dialog.open) return;
         console.warn("Could not open gallery album:", destination.url, error);
         status.textContent = "Couldn't load the album. Please try again.";
         status.hidden = false;
       } finally {
-        loading = false;
-        layout.removeAttribute("aria-busy");
+        if (request === albumRequest) {
+          loading = false;
+          layout.removeAttribute("aria-busy");
+        }
       }
     }
 
     function open(indexToOpen) {
       if (dialog.open) return;
-      activeAlbum = originalAlbum;
+      activeAlbum = pageAlbum;
       sourceFocus = sourcePhotos[indexToOpen];
       scrollBeforeOpen = { x: window.scrollX, y: window.scrollY };
       updateView(indexToOpen);
@@ -602,23 +658,26 @@
       close.focus({ preventScroll: true });
     }
 
-    sourcePhotos.forEach(function (photo, photoIndex) {
-      photo.setAttribute("role", "button");
-      photo.tabIndex = 0;
-      photo.setAttribute("data-ak-gallery-photo", "");
-      photo.setAttribute(
-        "aria-label",
-        "Open photograph " + (photoIndex + 1) + " of " + sourcePhotos.length +
-          (photo.alt ? ": " + photo.alt : "")
-      );
-      photo.addEventListener("click", function () { open(photoIndex); });
-      photo.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          open(photoIndex);
-        }
+    function bindSourcePhotos() {
+      sourcePhotos.forEach(function (photo, photoIndex) {
+        photo.setAttribute("role", "button");
+        photo.tabIndex = 0;
+        photo.setAttribute("data-ak-gallery-photo", "");
+        photo.setAttribute(
+          "aria-label",
+          "Open photograph " + (photoIndex + 1) + " of " + sourcePhotos.length +
+            (photo.alt ? ": " + photo.alt : "")
+        );
+        photo.addEventListener("click", function () { open(photoIndex); });
+        photo.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open(photoIndex);
+          }
+        });
       });
-    });
+    }
+    bindSourcePhotos();
 
     previousAlbum.addEventListener("click", function (event) {
       event.preventDefault();
@@ -628,10 +687,13 @@
       event.preventDefault();
       changeAlbum(activeAlbum.next);
     });
-    previousPhoto.addEventListener("click", function () { updateView(index - 1); });
-    nextPhoto.addEventListener("click", function () { updateView(index + 1); });
+    previousPhoto.addEventListener("click", function () { if (!loading) updateView(index - 1); });
+    nextPhoto.addEventListener("click", function () { if (!loading) updateView(index + 1); });
     close.addEventListener("click", function () { dialog.close(); });
     dialog.addEventListener("close", function () {
+      albumRequest += 1;
+      loading = false;
+      layout.removeAttribute("aria-busy");
       document.body.classList.remove("ak-gallery-open");
       resetZoom();
       if (sourceFocus && typeof sourceFocus.focus === "function") {
