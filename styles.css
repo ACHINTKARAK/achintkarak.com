@@ -768,7 +768,9 @@ body.ak-gallery-open {
 }
 
 .ak-gallery::backdrop {
-  background: rgba(0,0,0,.72);
+  background: rgba(0,0,0,.90);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
 .ak-gallery [hidden] {
