@@ -1083,3 +1083,29 @@ body.ak-gallery-open {
   .ak-gallery__previous::before { transform: rotate(-135deg); }
   .ak-gallery__following::before { transform: rotate(45deg); }
 }
+
+
+/* Keep the featured album and its invitation on the same row on phones.
+   Long album names wrap within the left column instead of moving the link. */
+@media (max-width: 600px) {
+  .home-feature-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 12px;
+  }
+
+  .home-feature .home-feature-meta .home-feature-source {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .home-feature .home-feature-meta .home-feature-explore {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    white-space: nowrap;
+  }
+}
