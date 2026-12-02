@@ -100,39 +100,33 @@
     beginPhotoProgressTracking();
   }
 
+  let progressObserver = null;
+  let progressAlbum = "";
+  let seen = new Set();
+  const checkpoints = new Set(["1", "3", "5", "7"]);
+
+  function recordProgress(albumPath, number) {
+    if (!tagStarted || !hasAnalyticsConsent() || typeof window.gtag !== "function") return;
+    if (albumPath !== progressAlbum || !checkpoints.has(String(number)) || seen.has(String(number))) return;
+    seen.add(String(number));
+    window.gtag("event", "photo_progress", { album_path: albumPath, photo_checkpoint: String(number) });
+  }
+
   function beginPhotoProgressTracking() {
-    // Only on album pages, only after active analytics consent.
-    // These are reached-in-view checkpoints, not proof someone studied a photo.
-    if (!("IntersectionObserver" in window)) return;
-    if (!/^\/journal\/\d{4}-\d{2}\/[a-z0-9-]+\/?$/.test(location.pathname)) {
-      return;
-    }
-
-    const checkpoints = new Set(["1", "3", "5", "7"]);
-    const photos = Array.from(
-      document.querySelectorAll("figure.frame[data-ak-photo-number]")
-    ).filter(function (figure) {
-      return checkpoints.has(figure.getAttribute("data-ak-photo-number"));
-    });
-    if (photos.length === 0) return;
-
-    const seen = new Set();
-    const observer = new IntersectionObserver(function (entries) {
+    if (progressObserver) progressObserver.disconnect();
+    if (!tagStarted || !hasAnalyticsConsent()) return;
+    const path = location.pathname;
+    if (progressAlbum !== path) { progressAlbum = path; seen = new Set(); }
+    if (!("IntersectionObserver" in window) || !/^\/journal\/\d{4}-\d{2}\/[a-z0-9-]+\/?$/.test(path)) return;
+    const photos = Array.from(document.querySelectorAll("figure.frame[data-ak-photo-number]"))
+      .filter(figure => checkpoints.has(figure.getAttribute("data-ak-photo-number")));
+    progressObserver = new IntersectionObserver(function (entries) {
+      if (document.querySelector("dialog.ak-gallery[open]")) return;
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const photoNumber = entry.target.getAttribute("data-ak-photo-number");
-        observer.unobserve(entry.target);
-        if (!photoNumber || seen.has(photoNumber)) continue;
-        seen.add(photoNumber);
-        if (!hasAnalyticsConsent() || typeof window.gtag !== "function") continue;
-        window.gtag("event", "photo_progress", {
-          album_path: location.pathname,
-          photo_checkpoint: photoNumber
-        });
+        if (entry.isIntersecting) recordProgress(path, entry.target.getAttribute("data-ak-photo-number"));
       }
     }, { rootMargin: "0px 0px -35% 0px", threshold: 0 });
-
-    photos.forEach(function (photo) { observer.observe(photo); });
+    photos.forEach(photo => progressObserver.observe(photo));
   }
 
   function clearAnalyticsCookies() {
@@ -295,6 +289,11 @@
         enableAnalytics();
       }
       document.addEventListener("click", trackAlbumClicks, true);
+      document.addEventListener("ak:album-change", beginPhotoProgressTracking);
+      document.addEventListener("ak:gallery-close", beginPhotoProgressTracking);
+      document.addEventListener("ak:gallery-photo", function (event) {
+        recordProgress(event.detail.albumPath, event.detail.photoNumber);
+      });
     } catch (error) {
       // Analytics is optional: never interrupt photographs or navigation.
     }

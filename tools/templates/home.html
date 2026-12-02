@@ -40,9 +40,10 @@
     content="{{ featured_album.title }} — selected photograph"
   />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v={{ css_version }}" />
   <script src="/site.js?v={{ js_version }}"></script>
-  <script defer src="/analytics/ga4-consent.js"></script>
+  <script defer src="/analytics/ga4-consent.js?v={{ analytics_version }}"></script>
 </head>
 <body>
   <main class="wrap home">
@@ -76,7 +77,10 @@
         <img
           id="homeFeatureImage"
           src="{{ featured_album.url }}{{ home_image }}"
-          alt="Open {{ featured_album.title }} photo journal"
+          srcset="{{ home_info.srcset }}"
+          sizes="(max-width: 720px) calc(100vw - 36px), 676px"
+          width="{{ home_info.width }}" height="{{ home_info.height }}"
+          alt="{{ home_alt }}"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -88,8 +92,7 @@
           class="home-feature-source"
           id="homeFeatureSource"
           aria-live="polite"
-          hidden
-        ></p>
+        >{{ featured_album.title }} · {{ featured_month }}</p>
         <a class="home-feature-explore" id="homeFeatureExplore" href="{{ featured_album.url }}">Explore this journal →</a>
       </div>
     </section>

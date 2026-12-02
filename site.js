@@ -4,9 +4,9 @@
   document.documentElement.classList.add("js");
 
   const THEME_KEY = "ak_theme";
-  const DISCOVERY_QUEUE_KEY = "ak_discovery_queue_v1";
+  const DISCOVERY_QUEUE_KEY = "ak_discovery_queue_v2";
   const DISCOVERY_LAST_ALBUM_KEY = "ak_discovery_last_album_v1";
-  const DISCOVERY_LAST_IMAGE_KEY = "ak_discovery_last_image_v1";
+  const DISCOVERY_LAST_IMAGE_KEY = "ak_discovery_image_queues_v2";
 
   const html = document.documentElement;
 
@@ -139,19 +139,6 @@
     const validUrls = new Set(albumsByUrl.keys());
     let queue = readStoredQueue(validUrls);
 
-    const queuedUrls = new Set(queue);
-    const missingUrls = albums
-      .map(function (album) {
-        return album.url;
-      })
-      .filter(function (url) {
-        return !queuedUrls.has(url);
-      });
-
-    if (queue.length > 0 && missingUrls.length > 0) {
-      queue.push(...shuffle(missingUrls));
-    }
-
     if (queue.length === 0) {
       queue = shuffle(Array.from(validUrls));
 
@@ -187,46 +174,33 @@
 
   function chooseDiscoveryImage(album) {
     const count = Number(album.count) || 1;
-    const firstEligible = count >= 3 ? 3 : 1;
-
-    let choices = [];
-
-    for (
-      let imageNumber = firstEligible;
-      imageNumber <= count;
-      imageNumber += 1
-    ) {
-      choices.push(imageNumber);
+    const eligible = Array.from({ length: count >= 3 ? count - 2 : count },
+      (_, i) => i + (count >= 3 ? 3 : 1));
+    let state = {};
+    try { state = JSON.parse(safeGet(DISCOVERY_LAST_IMAGE_KEY) || "{}"); } catch (_) {}
+    if (!state || typeof state !== "object" || Array.isArray(state)) state = {};
+    const prior = state[album.url] || {};
+    let queue = Array.isArray(prior.queue)
+      ? [...new Set(prior.queue.filter(n => eligible.includes(n)))] : [];
+    if (!queue.length) {
+      queue = shuffle(eligible);
+      if (queue.length > 1 && queue[0] === prior.last) {
+        [queue[0], queue[1]] = [queue[1], queue[0]];
+      }
     }
-
-    const previousImage =
-      safeGet(DISCOVERY_LAST_IMAGE_KEY);
-
-    if (choices.length > 1) {
-      choices = choices.filter(function (imageNumber) {
-        return (
-          album.url + "|" + imageNumber !== previousImage
-        );
-      });
-    }
-
-    const selected =
-      choices[Math.floor(Math.random() * choices.length)];
-
-    safeSet(
-      DISCOVERY_LAST_IMAGE_KEY,
-      album.url + "|" + selected
-    );
-
+    const selected = queue.shift();
+    state[album.url] = { queue, last: selected };
+    safeSet(DISCOVERY_LAST_IMAGE_KEY, JSON.stringify(state));
     return selected;
   }
 
-  async function preloadImage(url) {
+  async function preloadImage(url, info, sizes) {
     await new Promise(function (resolve, reject) {
       const image = new Image();
 
       image.onload = resolve;
       image.onerror = reject;
+      if (info && info.srcset) { image.sizes = sizes; image.srcset = info.srcset; }
       image.src = url;
     });
   }
@@ -251,10 +225,12 @@
       });
     }
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => { controller.abort(); revealFeatureImage(); }, 3500);
     try {
       const response = await fetch(
         "/journal/journal.json",
-        { cache: "no-store" }
+        { signal: controller.signal }
       );
 
       if (!response.ok) {
@@ -302,7 +278,9 @@
       const imageUrl =
         albumUrl + imageNumber + "." + extension;
 
-      await preloadImage(imageUrl);
+      const info = album.images && album.images[String(imageNumber)];
+      await preloadImage(imageUrl, info, featureImage.sizes);
+      if (controller.signal.aborted) return;
 
       const imageAlt =
         album.title +
@@ -318,6 +296,15 @@
         "Open " + album.title + " photo journal"
       );
 
+      if (info && info.srcset) {
+        featureImage.srcset = info.srcset;
+        featureImage.width = info.width;
+        featureImage.height = info.height;
+      } else {
+        featureImage.removeAttribute("srcset");
+        featureImage.removeAttribute("width");
+        featureImage.removeAttribute("height");
+      }
       featureImage.src = imageUrl;
       featureImage.alt =
         typeof descriptiveAlt === "string" && descriptiveAlt.trim()
@@ -342,7 +329,7 @@
       );
 
       revealFeatureImage();
-    }
+    } finally { clearTimeout(timeout); }
   }
 
   // ---------- Optional full-screen album gallery ----------
@@ -409,7 +396,7 @@
         const photo = frame.querySelector("img[src]");
         if (!photo) throw new Error("Album photograph is missing.");
         return {
-          url: new URL(photo.getAttribute("src"), albumUrl).href,
+          url: new URL(photo.getAttribute("data-full-src") || photo.getAttribute("src"), albumUrl).href,
           alt: photo.getAttribute("alt") || "",
           caption: frame.querySelector("figcaption")?.textContent.trim() || ""
         };
@@ -465,6 +452,15 @@
     let panX = 0;
     let panY = 0;
     let scrollBeforeOpen = null;
+    let closing = false;
+    const GALLERY_STATE = "akGallery";
+    function hasGalleryState() { return history.state && history.state[GALLERY_STATE] === true; }
+    function galleryState(photoIndex) { return { [GALLERY_STATE]: true, photoIndex }; }
+    function notifyGallery() {
+      document.dispatchEvent(new CustomEvent("ak:gallery-photo", { detail: {
+        albumPath: new URL(activeAlbum.url).pathname, photoNumber: index + 1
+      }}));
+    }
 
     const dialog = create("dialog", "ak-gallery");
     dialog.setAttribute("aria-label", "Photograph gallery");
@@ -552,6 +548,11 @@
       preload.src = activeAlbum.images[photoIndex].url;
     }
 
+    enlarged.addEventListener("error", function () {
+      status.textContent = "This photograph could not load. Try another photograph or reopen the gallery.";
+      status.hidden = false;
+    });
+
     function updateView(photoIndex) {
       if (photoIndex < 0 || photoIndex >= activeAlbum.images.length) return;
       resetZoom();
@@ -580,6 +581,10 @@
       }
       status.hidden = true;
       preloadNeighbor(index + 1);
+      if (dialog.open) {
+        if (hasGalleryState()) history.replaceState(galleryState(index), "", location.href);
+        notifyGallery();
+      }
     }
 
     function switchBackground(album) {
@@ -587,7 +592,9 @@
       const nextMain = document.importNode(album.background, true);
       // Change history without navigating or destroying the open dialog.
       if (window.location.href !== album.url) {
-        window.history.pushState(null, "", album.url);
+        if (hasGalleryState()) history.replaceState(null, "", album.url);
+        else history.pushState(null, "", album.url);
+        history.pushState(galleryState(0), "", album.url);
       }
       currentMain.replaceWith(nextMain);
       document.title = album.pageTitle;
@@ -605,15 +612,33 @@
       // The new album starts at its header, including when the modal closes.
       scrollBeforeOpen = { x: 0, y: 0 };
       window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+      document.dispatchEvent(new CustomEvent("ak:album-change"));
     }
 
     // Browser Back/Forward should follow album history, not leave a stale DOM.
     window.addEventListener("popstate", function () {
-      if (window.location.href !== pageAlbum.url) window.location.reload();
+      closing = false;
+      if (window.location.href !== pageAlbum.url) {
+        window.location.reload();
+        return;
+      }
+      if (hasGalleryState()) {
+        const photoIndex = Math.max(0, Math.min(sourcePhotos.length - 1, Number(history.state.photoIndex) || 0));
+        if (!dialog.open) open(photoIndex, true);
+        else updateView(photoIndex);
+      } else if (dialog.open) dialog.close();
     });
 
+    function requestClose() {
+      if (closing || !dialog.open) return;
+      if (hasGalleryState()) {
+        closing = true;
+        history.back();
+      } else dialog.close();
+    }
+
     async function changeAlbum(destination) {
-      if (!destination || loading) return;
+      if (!destination || loading || closing) return;
       loading = true;
       const request = ++albumRequest;
       layout.setAttribute("aria-busy", "true");
@@ -629,13 +654,13 @@
           album = parseAlbum(doc, response.url || destination.url);
           albumCache.set(destination.url, album);
         }
-        if (request !== albumRequest || !dialog.open) return;
+        if (request !== albumRequest || !dialog.open || closing) return;
         switchBackground(album);
         activeAlbum = album;
         updateView(0);
         close.focus({ preventScroll: true });
       } catch (error) {
-        if (request !== albumRequest || !dialog.open) return;
+        if (request !== albumRequest || !dialog.open || closing) return;
         console.warn("Could not open gallery album:", destination.url, error);
         status.textContent = "Couldn't load the album. Please try again.";
         status.hidden = false;
@@ -647,7 +672,7 @@
       }
     }
 
-    function open(indexToOpen) {
+    function open(indexToOpen, restoring = false) {
       if (dialog.open) return;
       activeAlbum = pageAlbum;
       sourceFocus = sourcePhotos[indexToOpen];
@@ -655,7 +680,9 @@
       updateView(indexToOpen);
       dialog.showModal();
       document.body.classList.add("ak-gallery-open");
+      if (!restoring) history.pushState(galleryState(index), "", location.href);
       close.focus({ preventScroll: true });
+      notifyGallery();
     }
 
     function bindSourcePhotos() {
@@ -678,6 +705,9 @@
       });
     }
     bindSourcePhotos();
+    if (hasGalleryState()) {
+      open(Math.max(0, Math.min(sourcePhotos.length - 1, Number(history.state.photoIndex) || 0)), true);
+    }
 
     previousAlbum.addEventListener("click", function (event) {
       event.preventDefault();
@@ -689,8 +719,13 @@
     });
     previousPhoto.addEventListener("click", function () { if (!loading) updateView(index - 1); });
     nextPhoto.addEventListener("click", function () { if (!loading) updateView(index + 1); });
-    close.addEventListener("click", function () { dialog.close(); });
+    close.addEventListener("click", requestClose);
+    dialog.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      requestClose();
+    });
     dialog.addEventListener("close", function () {
+      closing = false;
       albumRequest += 1;
       loading = false;
       layout.removeAttribute("aria-busy");
@@ -703,6 +738,7 @@
         window.scrollTo({ left: scrollBeforeOpen.x, top: scrollBeforeOpen.y, behavior: "instant" });
         scrollBeforeOpen = null;
       }
+      document.dispatchEvent(new CustomEvent("ak:gallery-close"));
     });
     dialog.addEventListener("keydown", function (event) {
       if (loading) return;

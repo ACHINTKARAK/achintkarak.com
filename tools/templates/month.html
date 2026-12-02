@@ -34,9 +34,10 @@
     content="Index for {{ month.title }} — Achint Karak’s photo journal."
   />
   <meta property="og:url" content="{{ site_url }}/journal/{{ month.id }}/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v={{ css_version }}" />
   <script src="/site.js?v={{ js_version }}"></script>
-  <script defer src="/analytics/ga4-consent.js"></script>
+  <script defer src="/analytics/ga4-consent.js?v={{ analytics_version }}"></script>
 </head>
 <body>
   <main class="wrap month-page">
@@ -59,7 +60,7 @@
     </nav>
 
     <header class="meta">
-      <div class="date">{{ month.title }}</div>
+      <h1 class="date">{{ month.title }}</h1>
     </header>
 
     <nav class="index" aria-label="{{ month.title }} albums">

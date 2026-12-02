@@ -43,9 +43,10 @@
     content="{{ album.title }} — selected sharing photograph"
   />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v={{ css_version }}" />
   <script src="/site.js?v={{ js_version }}"></script>
-  <script defer src="/analytics/ga4-consent.js"></script>
+  <script defer src="/analytics/ga4-consent.js?v={{ analytics_version }}"></script>
 </head>
 <body>
   <main class="wrap">
@@ -71,7 +72,7 @@
 
     <header class="meta">
       <div class="date">{{ month_title }}</div>
-      <div class="place">{{ album.title }}</div>
+      <h1 class="place">{{ album.title }}</h1>
 
       {% if album.description %}
       <p class="album-description">{{ album.description }}</p>
@@ -96,6 +97,10 @@
     <figure class="frame" data-ak-photo-number="{{ image_number }}">
       <img
         src="{{ image_number }}.{{ album.image_ext }}"
+        data-full-src="{{ image_number }}.{{ album.image_ext }}"
+        srcset="{{ image_info[image_number].srcset }}"
+        sizes="(max-width: 720px) calc(100vw - 36px), 676px"
+        width="{{ image_info[image_number].width }}" height="{{ image_info[image_number].height }}"
         alt="{{ image_alts.get(image_number, album.title ~ ' — photograph ' ~ image_number ~ ' of ' ~ album.image_count) }}"
         {% if image_number == 1 %}
         loading="eager"

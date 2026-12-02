@@ -40,9 +40,10 @@
     content="Marrakech, Morocco — selected photograph"
   />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/styles.css?v=7a3417f60aaa" />
-  <script src="/site.js?v=deaf8a2cde74"></script>
-  <script defer src="/analytics/ga4-consent.js"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css?v=949aaf8f1836" />
+  <script src="/site.js?v=1943f1a55366"></script>
+  <script defer src="/analytics/ga4-consent.js?v=12b0984487e1"></script>
 </head>
 <body>
   <main class="wrap home">
@@ -76,7 +77,10 @@
         <img
           id="homeFeatureImage"
           src="/journal/2026-11/marrakech-morocco/3.jpg"
-          alt="Open Marrakech, Morocco photo journal"
+          srcset="/journal/2026-11/marrakech-morocco/previews/3-720-c6e979a9f3bf.webp 720w, /journal/2026-11/marrakech-morocco/previews/3-1080-c6e979a9f3bf.webp 1080w, /journal/2026-11/marrakech-morocco/previews/3-1600-c6e979a9f3bf.webp 1600w"
+          sizes="(max-width: 720px) calc(100vw - 36px), 676px"
+          width="2048" height="1638"
+          alt="A man carrying bags and a walking stick passes through a busy narrow market street."
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -88,8 +92,7 @@
           class="home-feature-source"
           id="homeFeatureSource"
           aria-live="polite"
-          hidden
-        ></p>
+        >Marrakech, Morocco · November 2026</p>
         <a class="home-feature-explore" id="homeFeatureExplore" href="/journal/2026-11/marrakech-morocco/">Explore this journal →</a>
       </div>
     </section>

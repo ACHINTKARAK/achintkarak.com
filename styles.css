@@ -1109,3 +1109,23 @@ body.ak-gallery-open {
     white-space: nowrap;
   }
 }
+
+/* Audit refinements: shared image and metadata width, without cropping. */
+.home-feature > a, .home-feature-meta { width: 100%; max-width: 720px; }
+.home-feature img { width: 100%; max-width: 100%; }
+.meta h1.place, .meta h1.date { margin: 0; font-weight: normal; }
+.home-feature .home-feature-meta .home-feature-source { opacity: 1; }
+.home-feature .home-feature-meta .home-feature-explore:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 520px) {
+  .pills.album-footer-nav .btn, .pills.album-header-nav .btn,
+  .ak-gallery__album-links .ak-gallery__onward { white-space: normal; text-align: center; overflow-wrap: anywhere; }
+}
+@media (max-width: 350px) {
+  .home-feature-meta { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+  .home-feature .home-feature-meta .home-feature-explore { white-space: normal; text-align: right; max-width: 115px; }
+  .pills.album-footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 420px) {
+  .ak-gallery__header { min-height: 44px; }
+  .ak-gallery__footer { max-height: 44vh; overflow-y: auto; }
+}

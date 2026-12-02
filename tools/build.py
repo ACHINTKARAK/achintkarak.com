@@ -31,7 +31,7 @@ Ordering:
   remains stable after later builds or repository clones.
 - No manual dates, order files or numbered folder prefixes are required.
 
-This script never modifies image files.
+This script never modifies original numbered photographs. It generates cached WebP previews separately.
 """
 
 from __future__ import annotations
@@ -48,6 +48,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 import pycountry
+from PIL import Image, ImageOps
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 
@@ -1035,7 +1036,54 @@ def make_environment(root: Path) -> Environment:
     )
 
 
-def build_manifest(months: Sequence[Month], root: Path) -> Dict[str, Any]:
+def image_delivery(root: Path, album: Album) -> Dict[int, Any]:
+    """Generate cached, uncropped WebP previews; never modify original photographs."""
+    result = {}
+    directory = root / album.rel_dir
+    previews = directory / "previews"
+    previews.mkdir(exist_ok=True)
+    for number in range(1, album.image_count + 1):
+        original = directory / image_filename(album, number)
+        fingerprint = hashlib.sha256(original.read_bytes()).hexdigest()[:12]
+        with Image.open(original) as raw:
+            photo = ImageOps.exif_transpose(raw)
+            width, height = photo.size
+            variants = []
+            for limit in (720, 1080, 1600):
+                copy = photo.copy()
+                copy.thumbnail((limit, limit), Image.Resampling.LANCZOS)
+                name = f"{number}-{limit}-{fingerprint}.webp"
+                target = previews / name
+                valid = False
+                if target.exists():
+                    try:
+                        with Image.open(target) as cached:
+                            valid = cached.size == copy.size and cached.format == "WEBP"
+                            if valid:
+                                cached.verify()
+                    except (OSError, ValueError):
+                        valid = False
+                if not valid:
+                    options = {"quality": 90, "method": 4}
+                    if raw.info.get("icc_profile"):
+                        options["icc_profile"] = raw.info["icc_profile"]
+                    if copy.mode not in ("RGB", "RGBA"):
+                        copy = copy.convert("RGB")
+                    temporary = target.with_suffix(".webp.tmp")
+                    copy.save(temporary, "WEBP", **options)
+                    temporary.replace(target)
+                if not any(v[1] == copy.width for v in variants):
+                    variants.append((f"{album.url}previews/{name}", copy.width))
+            keep = {f"{number}-{limit}-{fingerprint}.webp" for limit in (720, 1080, 1600)}
+            for stale in previews.glob(f"{number}-*.webp"):
+                if stale.name not in keep:
+                    stale.unlink()
+            result[number] = {"width": width, "height": height,
+                "srcset": ", ".join(f"{url} {w}w" for url, w in variants)}
+    return result
+
+
+def build_manifest(months: Sequence[Month], root: Path, delivery: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "schema_version": ORDER_SCHEMA_VERSION,
         "months": [
@@ -1051,6 +1099,7 @@ def build_manifest(months: Sequence[Month], root: Path) -> Dict[str, Any]:
                         "ext": album.image_ext,
                         "url": album.url,
                         "created_at": album.created_at,
+                        "images": delivery[album.url],
                         "alts": {
                             str(number): description
                             for number, description in load_image_alts(
@@ -1133,6 +1182,7 @@ def render_all(
 
     css_version = asset_version(root / "styles.css")
     js_version = asset_version(root / "site.js")
+    analytics_version = asset_version(root / "analytics" / "ga4-consent.js")
 
     latest_albums = tuple(albums[:LATEST_ALBUM_COUNT])
     featured_album = latest_albums[0]
@@ -1153,10 +1203,12 @@ def render_all(
     about_template = environment.get_template("about.html")
     sitemap_template = environment.get_template("sitemap.xml")
 
+    delivery = {album.url: image_delivery(root, album) for album in albums}
+    home_number = int(Path(home_image).stem)
     outputs: Dict[Path, str] = {}
 
     outputs[root / "journal" / "journal.json"] = json.dumps(
-        build_manifest(months, root),
+        build_manifest(months, root, delivery),
         indent=2,
         ensure_ascii=False,
     ) + "\n"
@@ -1166,6 +1218,9 @@ def render_all(
         archive_years=archive_years,
         featured_album=featured_album,
         home_image=home_image,
+        home_info=delivery[featured_album.url][home_number],
+        home_alt=load_image_alts(root / featured_album.rel_dir, featured_album.image_count).get(home_number, featured_album.title),
+        featured_month=month_title(featured_album.month_id),
         featured_share_image_url=absolute_album_image_url(
             featured_album,
             featured_share_image,
@@ -1173,12 +1228,14 @@ def render_all(
         site_url=SITE_URL,
         css_version=css_version,
         js_version=js_version,
+        analytics_version=analytics_version,
     )
 
     outputs[root / "about" / "index.html"] = about_template.render(
         site_url=SITE_URL,
         css_version=css_version,
         js_version=js_version,
+        analytics_version=analytics_version,
     )
 
     for month in months:
@@ -1187,6 +1244,7 @@ def render_all(
             site_url=SITE_URL,
             css_version=css_version,
             js_version=js_version,
+            analytics_version=analytics_version,
         )
 
     album_index = {
@@ -1223,6 +1281,7 @@ def render_all(
 
         outputs[root / album.rel_dir / "index.html"] = album_template.render(
             album=album,
+            image_info=delivery[album.url],
             image_alts=load_image_alts(root / album.rel_dir, album.image_count),
             image_captions=load_image_captions(root / album.rel_dir, album.image_count),
             month_title=album_month_title,
@@ -1236,6 +1295,7 @@ def render_all(
             meta_description=meta_description,
             css_version=css_version,
             js_version=js_version,
+            analytics_version=analytics_version,
         )
 
     outputs[root / "sitemap.xml"] = sitemap_template.render(
@@ -1243,9 +1303,20 @@ def render_all(
         albums=albums,
     )
 
+    privacy = root / "privacy" / "index.html"
+    if privacy.exists():
+        content = privacy.read_text(encoding="utf-8")
+        content = re.sub(r'/styles\.css(?:\?v=[a-f0-9]+)?"', f'/styles.css?v={css_version}"', content)
+        content = re.sub(r'/site\.js(?:\?v=[a-f0-9]+)?"', f'/site.js?v={js_version}"', content)
+        content = re.sub(r'/analytics/ga4-consent\.js(?:\?v=[a-f0-9]+)?"', f'/analytics/ga4-consent.js?v={analytics_version}"', content)
+        outputs[privacy] = content
+
     # Nothing is written until all scanning and template rendering succeeds.
     for output_path, content in outputs.items():
         write_text_atomic(output_path, content)
+
+    from validate_site import validate
+    validate(root)
 
     print("✅ Build complete")
     print(f"- Months: {len(months)}")

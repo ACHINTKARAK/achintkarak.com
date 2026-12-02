@@ -13,11 +13,51 @@
           "ext": "jpg",
           "url": "/journal/2026-11/marrakech-morocco/",
           "created_at": "2026-11-25T22:09:47+00:00",
+          "images": {
+            "1": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-11/marrakech-morocco/previews/1-720-81e8409da6ae.webp 480w, /journal/2026-11/marrakech-morocco/previews/1-1080-81e8409da6ae.webp 720w, /journal/2026-11/marrakech-morocco/previews/1-1600-81e8409da6ae.webp 1066w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2026-11/marrakech-morocco/previews/2-720-006a780c6996.webp 720w, /journal/2026-11/marrakech-morocco/previews/2-1080-006a780c6996.webp 1080w, /journal/2026-11/marrakech-morocco/previews/2-1600-006a780c6996.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-11/marrakech-morocco/previews/3-720-c6e979a9f3bf.webp 720w, /journal/2026-11/marrakech-morocco/previews/3-1080-c6e979a9f3bf.webp 1080w, /journal/2026-11/marrakech-morocco/previews/3-1600-c6e979a9f3bf.webp 1600w"
+            },
+            "4": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-11/marrakech-morocco/previews/4-720-400eb3598617.webp 480w, /journal/2026-11/marrakech-morocco/previews/4-1080-400eb3598617.webp 720w, /journal/2026-11/marrakech-morocco/previews/4-1600-400eb3598617.webp 1066w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-11/marrakech-morocco/previews/5-720-85f0ca2d1e25.webp 720w, /journal/2026-11/marrakech-morocco/previews/5-1080-85f0ca2d1e25.webp 1080w, /journal/2026-11/marrakech-morocco/previews/5-1600-85f0ca2d1e25.webp 1600w"
+            },
+            "6": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-11/marrakech-morocco/previews/6-720-8594ef66db0d.webp 480w, /journal/2026-11/marrakech-morocco/previews/6-1080-8594ef66db0d.webp 720w, /journal/2026-11/marrakech-morocco/previews/6-1600-8594ef66db0d.webp 1066w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-11/marrakech-morocco/previews/7-720-341668f600be.webp 720w, /journal/2026-11/marrakech-morocco/previews/7-1080-341668f600be.webp 1080w, /journal/2026-11/marrakech-morocco/previews/7-1600-341668f600be.webp 1600w"
+            }
+          },
           "alts": {
             "1": "A man dressed in black stands in a shaded shop entrance beneath woven lamps and greenery, beside a rack of postcards.",
             "2": "A minaret and palm trees rise in silhouette against an orange sunset sky, beneath the dark edge of an awning.",
+            "3": "A man carrying bags and a walking stick passes through a busy narrow market street.",
+            "4": "A woman in a red dress examines goods at a market stall.",
             "5": "A man in a colourful tricolour cap stands amid a crowd beneath a tiled archway, with a flag raised overhead.",
-            "6": "Several hot-air balloons float above a blanket of clouds in warm dawn light, framed by dark foreground silhouettes."
+            "6": "Several hot-air balloons float above a blanket of clouds in warm dawn light, framed by dark foreground silhouettes.",
+            "7": "A woman walks along a patterned tiled courtyard towards a fountain among palms and lanterns."
           }
         }
       ]
@@ -34,7 +74,52 @@
           "ext": "jpg",
           "url": "/journal/2026-08/dublin-zoo-ireland/",
           "created_at": "2026-08-05T09:40:20+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-08/dublin-zoo-ireland/previews/1-720-8b31064cc775.webp 720w, /journal/2026-08/dublin-zoo-ireland/previews/1-1080-8b31064cc775.webp 1080w, /journal/2026-08/dublin-zoo-ireland/previews/1-1600-8b31064cc775.webp 1600w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-08/dublin-zoo-ireland/previews/2-720-7fe908cf2e50.webp 720w, /journal/2026-08/dublin-zoo-ireland/previews/2-1080-7fe908cf2e50.webp 1080w, /journal/2026-08/dublin-zoo-ireland/previews/2-1600-7fe908cf2e50.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-08/dublin-zoo-ireland/previews/3-720-73ad633f0f3d.webp 720w, /journal/2026-08/dublin-zoo-ireland/previews/3-1080-73ad633f0f3d.webp 1080w, /journal/2026-08/dublin-zoo-ireland/previews/3-1600-73ad633f0f3d.webp 1600w"
+            },
+            "4": {
+              "width": 1536,
+              "height": 2048,
+              "srcset": "/journal/2026-08/dublin-zoo-ireland/previews/4-720-e691f58d3918.webp 540w, /journal/2026-08/dublin-zoo-ireland/previews/4-1080-e691f58d3918.webp 810w, /journal/2026-08/dublin-zoo-ireland/previews/4-1600-e691f58d3918.webp 1200w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-08/dublin-zoo-ireland/previews/5-720-33b0b4206c75.webp 720w, /journal/2026-08/dublin-zoo-ireland/previews/5-1080-33b0b4206c75.webp 1080w, /journal/2026-08/dublin-zoo-ireland/previews/5-1600-33b0b4206c75.webp 1600w"
+            },
+            "6": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-08/dublin-zoo-ireland/previews/6-720-f5d2fd9d3610.webp 480w, /journal/2026-08/dublin-zoo-ireland/previews/6-1080-f5d2fd9d3610.webp 720w, /journal/2026-08/dublin-zoo-ireland/previews/6-1600-f5d2fd9d3610.webp 1066w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-08/dublin-zoo-ireland/previews/7-720-3eeb0f151e61.webp 720w, /journal/2026-08/dublin-zoo-ireland/previews/7-1080-3eeb0f151e61.webp 1080w, /journal/2026-08/dublin-zoo-ireland/previews/7-1600-3eeb0f151e61.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "The ornate gable of Haughton House, marked 1898, is framed by foliage.",
+            "2": "A giraffe reaches towards a raised feeder while a zebra stands nearby.",
+            "3": "A child and an adult look through circular openings in a wooden wall.",
+            "4": "A smiling woman tilts her head as a hand reaches towards her hair.",
+            "5": "Two spotted big cats occupy a sheltered opening among large rocks.",
+            "6": "An adult carrying a child on their shoulders stands beside a large dinosaur model.",
+            "7": "A lion rests in grass, viewed through soft out-of-focus foreground foliage."
+          }
         }
       ]
     },
@@ -50,7 +135,52 @@
           "ext": "jpg",
           "url": "/journal/2026-07/wicklow-ireland/",
           "created_at": "2026-07-29T22:35:42+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-07/wicklow-ireland/previews/1-720-f1699fa50e0a.webp 720w, /journal/2026-07/wicklow-ireland/previews/1-1080-f1699fa50e0a.webp 1080w, /journal/2026-07/wicklow-ireland/previews/1-1600-f1699fa50e0a.webp 1600w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2026-07/wicklow-ireland/previews/2-720-c124dcc91af7.webp 720w, /journal/2026-07/wicklow-ireland/previews/2-1080-c124dcc91af7.webp 1080w, /journal/2026-07/wicklow-ireland/previews/2-1600-c124dcc91af7.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-07/wicklow-ireland/previews/3-720-756265675ddc.webp 720w, /journal/2026-07/wicklow-ireland/previews/3-1080-756265675ddc.webp 1080w, /journal/2026-07/wicklow-ireland/previews/3-1600-756265675ddc.webp 1600w"
+            },
+            "4": {
+              "width": 2048,
+              "height": 1491,
+              "srcset": "/journal/2026-07/wicklow-ireland/previews/4-720-087e0114bf45.webp 720w, /journal/2026-07/wicklow-ireland/previews/4-1080-087e0114bf45.webp 1080w, /journal/2026-07/wicklow-ireland/previews/4-1600-087e0114bf45.webp 1600w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-07/wicklow-ireland/previews/5-720-6440cc0df2ad.webp 720w, /journal/2026-07/wicklow-ireland/previews/5-1080-6440cc0df2ad.webp 1080w, /journal/2026-07/wicklow-ireland/previews/5-1600-6440cc0df2ad.webp 1600w"
+            },
+            "6": {
+              "width": 1463,
+              "height": 2048,
+              "srcset": "/journal/2026-07/wicklow-ireland/previews/6-720-c33ab4017a25.webp 514w, /journal/2026-07/wicklow-ireland/previews/6-1080-c33ab4017a25.webp 772w, /journal/2026-07/wicklow-ireland/previews/6-1600-c33ab4017a25.webp 1143w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-07/wicklow-ireland/previews/7-720-b7e193141a17.webp 720w, /journal/2026-07/wicklow-ireland/previews/7-1080-b7e193141a17.webp 1080w, /journal/2026-07/wicklow-ireland/previews/7-1600-b7e193141a17.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "A distant sailboat crosses choppy blue water beyond a grassy coastal slope.",
+            "2": "A cannon and a bench overlook a harbour with a pier and flags.",
+            "3": "Three people walk away along a coastal path beside blue water.",
+            "4": "Three people lie on a patterned picnic blanket on the grass.",
+            "5": "Birds fly low over a harbour with swimmers and a stone pier beyond.",
+            "6": "Beachgoers stand beside breaking waves on a narrow pebble beach viewed from above.",
+            "7": "A person carries a folding chair along a seaside path against a blue sea."
+          }
         },
         {
           "slug": "west-cork-ireland",
@@ -60,7 +190,52 @@
           "ext": "jpg",
           "url": "/journal/2026-07/west-cork-ireland/",
           "created_at": "2026-07-15T21:06:51+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-07/west-cork-ireland/previews/1-720-0424cd099764.webp 720w, /journal/2026-07/west-cork-ireland/previews/1-1080-0424cd099764.webp 1080w, /journal/2026-07/west-cork-ireland/previews/1-1600-0424cd099764.webp 1600w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-07/west-cork-ireland/previews/2-720-a27501dbc102.webp 720w, /journal/2026-07/west-cork-ireland/previews/2-1080-a27501dbc102.webp 1080w, /journal/2026-07/west-cork-ireland/previews/2-1600-a27501dbc102.webp 1600w"
+            },
+            "3": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-07/west-cork-ireland/previews/3-720-146c4a15af40.webp 480w, /journal/2026-07/west-cork-ireland/previews/3-1080-146c4a15af40.webp 720w, /journal/2026-07/west-cork-ireland/previews/3-1600-146c4a15af40.webp 1066w"
+            },
+            "4": {
+              "width": 1366,
+              "height": 2048,
+              "srcset": "/journal/2026-07/west-cork-ireland/previews/4-720-ea1b22ed2b1b.webp 480w, /journal/2026-07/west-cork-ireland/previews/4-1080-ea1b22ed2b1b.webp 720w, /journal/2026-07/west-cork-ireland/previews/4-1600-ea1b22ed2b1b.webp 1067w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-07/west-cork-ireland/previews/5-720-6ea622c45eba.webp 720w, /journal/2026-07/west-cork-ireland/previews/5-1080-6ea622c45eba.webp 1080w, /journal/2026-07/west-cork-ireland/previews/5-1600-6ea622c45eba.webp 1600w"
+            },
+            "6": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-07/west-cork-ireland/previews/6-720-bb75951efae3.webp 720w, /journal/2026-07/west-cork-ireland/previews/6-1080-bb75951efae3.webp 1080w, /journal/2026-07/west-cork-ireland/previews/6-1600-bb75951efae3.webp 1600w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-07/west-cork-ireland/previews/7-720-b09a6b04467d.webp 720w, /journal/2026-07/west-cork-ireland/previews/7-1080-b09a6b04467d.webp 1080w, /journal/2026-07/west-cork-ireland/previews/7-1600-b09a6b04467d.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "Small groups of people occupy a wide sandy beach beneath a blue sky.",
+            "2": "A bench and small figures overlook the sea near the words Titanic 1912.",
+            "3": "A stone chapel with a steep roof stands behind a lawn and seated visitors.",
+            "4": "Two people stand in shallow sea water with a beach and rocky hillside beyond.",
+            "5": "Two children bend near a row of metal benches, with strong shadows on the paving.",
+            "6": "A dark bird perches on the hands of a bronze figure beside a waterfront railing.",
+            "7": "A person walks barefoot through sunlit shallow water with hands behind their back."
+          }
         },
         {
           "slug": "kilkee-lahinch-ireland",
@@ -70,7 +245,52 @@
           "ext": "jpg",
           "url": "/journal/2026-07/kilkee-lahinch-ireland/",
           "created_at": "2026-07-07T14:26:10+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-07/kilkee-lahinch-ireland/previews/1-720-710a1204e4d6.webp 720w, /journal/2026-07/kilkee-lahinch-ireland/previews/1-1080-710a1204e4d6.webp 1080w, /journal/2026-07/kilkee-lahinch-ireland/previews/1-1600-710a1204e4d6.webp 1600w"
+            },
+            "2": {
+              "width": 1425,
+              "height": 1781,
+              "srcset": "/journal/2026-07/kilkee-lahinch-ireland/previews/2-720-8f948e91860d.webp 576w, /journal/2026-07/kilkee-lahinch-ireland/previews/2-1080-8f948e91860d.webp 864w, /journal/2026-07/kilkee-lahinch-ireland/previews/2-1600-8f948e91860d.webp 1280w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-07/kilkee-lahinch-ireland/previews/3-720-834720f9244d.webp 720w, /journal/2026-07/kilkee-lahinch-ireland/previews/3-1080-834720f9244d.webp 1080w, /journal/2026-07/kilkee-lahinch-ireland/previews/3-1600-834720f9244d.webp 1600w"
+            },
+            "4": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-07/kilkee-lahinch-ireland/previews/4-720-eec7563637c8.webp 720w, /journal/2026-07/kilkee-lahinch-ireland/previews/4-1080-eec7563637c8.webp 1080w, /journal/2026-07/kilkee-lahinch-ireland/previews/4-1600-eec7563637c8.webp 1600w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-07/kilkee-lahinch-ireland/previews/5-720-6c819db550ac.webp 720w, /journal/2026-07/kilkee-lahinch-ireland/previews/5-1080-6c819db550ac.webp 1080w, /journal/2026-07/kilkee-lahinch-ireland/previews/5-1600-6c819db550ac.webp 1600w"
+            },
+            "6": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-07/kilkee-lahinch-ireland/previews/6-720-4d4d5f59a4ec.webp 720w, /journal/2026-07/kilkee-lahinch-ireland/previews/6-1080-4d4d5f59a4ec.webp 1080w, /journal/2026-07/kilkee-lahinch-ireland/previews/6-1600-4d4d5f59a4ec.webp 1600w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-07/kilkee-lahinch-ireland/previews/7-720-6c98551ec94a.webp 720w, /journal/2026-07/kilkee-lahinch-ireland/previews/7-1080-6c98551ec94a.webp 1080w, /journal/2026-07/kilkee-lahinch-ireland/previews/7-1600-6c98551ec94a.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "White surf washes across layered coastal rocks.",
+            "2": "Grasses frame a rugged cliff and distant sea beneath a cloudy sky.",
+            "3": "A person reads a seaside information board beside a yellow life-ring station.",
+            "4": "A tabby cat sits outside a window looking towards the camera.",
+            "5": "A cyclist in a pink jacket rides into fog on a quiet road.",
+            "6": "Small figures are scattered across a wet beach under grey skies.",
+            "7": "Two people walk near the tide on a misty beach, framed by dark foreground rocks."
+          }
         }
       ]
     },
@@ -86,7 +306,52 @@
           "ext": "jpg",
           "url": "/journal/2026-05/lake-como-italy/",
           "created_at": "2026-05-14T11:22:15+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 1638,
+              "height": 2048,
+              "srcset": "/journal/2026-05/lake-como-italy/previews/1-720-a00b82eb74d6.webp 576w, /journal/2026-05/lake-como-italy/previews/1-1080-a00b82eb74d6.webp 864w, /journal/2026-05/lake-como-italy/previews/1-1600-a00b82eb74d6.webp 1280w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1415,
+              "srcset": "/journal/2026-05/lake-como-italy/previews/2-720-57b13a0b05f6.webp 720w, /journal/2026-05/lake-como-italy/previews/2-1080-57b13a0b05f6.webp 1080w, /journal/2026-05/lake-como-italy/previews/2-1600-57b13a0b05f6.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1454,
+              "srcset": "/journal/2026-05/lake-como-italy/previews/3-720-f90824bf9443.webp 720w, /journal/2026-05/lake-como-italy/previews/3-1080-f90824bf9443.webp 1080w, /journal/2026-05/lake-como-italy/previews/3-1600-f90824bf9443.webp 1600w"
+            },
+            "4": {
+              "width": 2048,
+              "height": 1362,
+              "srcset": "/journal/2026-05/lake-como-italy/previews/4-720-83c588b0c3b8.webp 720w, /journal/2026-05/lake-como-italy/previews/4-1080-83c588b0c3b8.webp 1080w, /journal/2026-05/lake-como-italy/previews/4-1600-83c588b0c3b8.webp 1600w"
+            },
+            "5": {
+              "width": 1332,
+              "height": 2048,
+              "srcset": "/journal/2026-05/lake-como-italy/previews/5-720-fafbf658da8a.webp 468w, /journal/2026-05/lake-como-italy/previews/5-1080-fafbf658da8a.webp 702w, /journal/2026-05/lake-como-italy/previews/5-1600-fafbf658da8a.webp 1041w"
+            },
+            "6": {
+              "width": 1363,
+              "height": 2048,
+              "srcset": "/journal/2026-05/lake-como-italy/previews/6-720-2690cef29274.webp 479w, /journal/2026-05/lake-como-italy/previews/6-1080-2690cef29274.webp 719w, /journal/2026-05/lake-como-italy/previews/6-1600-2690cef29274.webp 1065w"
+            },
+            "7": {
+              "width": 1474,
+              "height": 2048,
+              "srcset": "/journal/2026-05/lake-como-italy/previews/7-720-c35f552538d2.webp 518w, /journal/2026-05/lake-como-italy/previews/7-1080-c35f552538d2.webp 777w, /journal/2026-05/lake-como-italy/previews/7-1600-c35f552538d2.webp 1152w"
+            }
+          },
+          "alts": {
+            "1": "A lone mooring post stands in pale lake water beneath misty mountains.",
+            "2": "A villa and tall trees rise above the lake, backed by layered mountains.",
+            "3": "Two people lean near a lakeside wall framed by branching trees.",
+            "4": "A passenger boat lies beside a sunlit promenade with railings and trees.",
+            "5": "A woman raises her arms near a mirror in a softly lit interior.",
+            "6": "A varnished wooden boat is moored beside a dock on the lake.",
+            "7": "A distant bench and figures are visible along a lakeside promenade beneath a dark foreground edge."
+          }
         }
       ]
     },
@@ -102,7 +367,52 @@
           "ext": "jpg",
           "url": "/journal/2026-04/cape-town-south-africa/",
           "created_at": "2026-04-08T17:07:58+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1519,
+              "srcset": "/journal/2026-04/cape-town-south-africa/previews/1-720-df372ffcd6aa.webp 720w, /journal/2026-04/cape-town-south-africa/previews/1-1080-df372ffcd6aa.webp 1080w, /journal/2026-04/cape-town-south-africa/previews/1-1600-df372ffcd6aa.webp 1600w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-04/cape-town-south-africa/previews/2-720-ef9d598eb3ab.webp 720w, /journal/2026-04/cape-town-south-africa/previews/2-1080-ef9d598eb3ab.webp 1080w, /journal/2026-04/cape-town-south-africa/previews/2-1600-ef9d598eb3ab.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-04/cape-town-south-africa/previews/3-720-3d040f7c9b5d.webp 720w, /journal/2026-04/cape-town-south-africa/previews/3-1080-3d040f7c9b5d.webp 1080w, /journal/2026-04/cape-town-south-africa/previews/3-1600-3d040f7c9b5d.webp 1600w"
+            },
+            "4": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-04/cape-town-south-africa/previews/4-720-d71e12ab1e63.webp 720w, /journal/2026-04/cape-town-south-africa/previews/4-1080-d71e12ab1e63.webp 1080w, /journal/2026-04/cape-town-south-africa/previews/4-1600-d71e12ab1e63.webp 1600w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1535,
+              "srcset": "/journal/2026-04/cape-town-south-africa/previews/5-720-f92003d95c7f.webp 720w, /journal/2026-04/cape-town-south-africa/previews/5-1080-f92003d95c7f.webp 1080w, /journal/2026-04/cape-town-south-africa/previews/5-1600-f92003d95c7f.webp 1600w"
+            },
+            "6": {
+              "width": 2048,
+              "height": 1536,
+              "srcset": "/journal/2026-04/cape-town-south-africa/previews/6-720-8a8a50cb0687.webp 720w, /journal/2026-04/cape-town-south-africa/previews/6-1080-8a8a50cb0687.webp 1080w, /journal/2026-04/cape-town-south-africa/previews/6-1600-8a8a50cb0687.webp 1600w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1638,
+              "srcset": "/journal/2026-04/cape-town-south-africa/previews/7-720-34f65bdcd296.webp 720w, /journal/2026-04/cape-town-south-africa/previews/7-1080-34f65bdcd296.webp 1080w, /journal/2026-04/cape-town-south-africa/previews/7-1600-34f65bdcd296.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "A blurred foreground silhouette frames a coastal town at dusk through a window.",
+            "2": "A lone hiker stands among rocks and golden shrubs beneath a cloud-covered mountain.",
+            "3": "A person wearing a broad hat walks along a garden path surrounded by palms and succulents.",
+            "4": "A person sits on rocks at the right edge, holding a phone above a bay and coastal settlement.",
+            "5": "A tram driver in a high-visibility vest is seen through glass with Franschhoek lettering.",
+            "6": "Three people sit around a red outdoor table with plates and glasses.",
+            "7": "A vase of flowers stands on a table in a dark room beside a sunlit window."
+          }
         }
       ]
     },
@@ -118,7 +428,52 @@
           "ext": "JPG",
           "url": "/journal/2026-03/bodrum-turkiye/",
           "created_at": "2026-03-18T22:43:43+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1273,
+              "srcset": "/journal/2026-03/bodrum-turkiye/previews/1-720-46c98d26b5c0.webp 720w, /journal/2026-03/bodrum-turkiye/previews/1-1080-46c98d26b5c0.webp 1080w, /journal/2026-03/bodrum-turkiye/previews/1-1600-46c98d26b5c0.webp 1600w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1411,
+              "srcset": "/journal/2026-03/bodrum-turkiye/previews/2-720-99bc8dee4b6f.webp 720w, /journal/2026-03/bodrum-turkiye/previews/2-1080-99bc8dee4b6f.webp 1080w, /journal/2026-03/bodrum-turkiye/previews/2-1600-99bc8dee4b6f.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1366,
+              "srcset": "/journal/2026-03/bodrum-turkiye/previews/3-720-7a9edbdea695.webp 720w, /journal/2026-03/bodrum-turkiye/previews/3-1080-7a9edbdea695.webp 1080w, /journal/2026-03/bodrum-turkiye/previews/3-1600-7a9edbdea695.webp 1600w"
+            },
+            "4": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2026-03/bodrum-turkiye/previews/4-720-44f89659ff34.webp 720w, /journal/2026-03/bodrum-turkiye/previews/4-1080-44f89659ff34.webp 1080w, /journal/2026-03/bodrum-turkiye/previews/4-1600-44f89659ff34.webp 1600w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-03/bodrum-turkiye/previews/5-720-2d9732dcf8d6.webp 720w, /journal/2026-03/bodrum-turkiye/previews/5-1080-2d9732dcf8d6.webp 1080w, /journal/2026-03/bodrum-turkiye/previews/5-1600-2d9732dcf8d6.webp 1600w"
+            },
+            "6": {
+              "width": 1536,
+              "height": 2048,
+              "srcset": "/journal/2026-03/bodrum-turkiye/previews/6-720-2e31a7f9e4c6.webp 540w, /journal/2026-03/bodrum-turkiye/previews/6-1080-2e31a7f9e4c6.webp 810w, /journal/2026-03/bodrum-turkiye/previews/6-1600-2e31a7f9e4c6.webp 1200w"
+            },
+            "7": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-03/bodrum-turkiye/previews/7-720-b3c4248c83f7.webp 480w, /journal/2026-03/bodrum-turkiye/previews/7-1080-b3c4248c83f7.webp 720w, /journal/2026-03/bodrum-turkiye/previews/7-1600-b3c4248c83f7.webp 1066w"
+            }
+          },
+          "alts": {
+            "1": "Sunlit mountains rise above a shadowed forested hillside and rooftops.",
+            "2": "A narrow lane recedes beneath an overhead sign reading Bye Bye and Güle Güle.",
+            "3": "Two anglers sit with fishing rods on a curved seawall in black and white.",
+            "4": "Two figures sit by turquoise water, framed by an out-of-focus rope and structure.",
+            "5": "A solitary person walks on a beach beside turquoise water and hazy mountains.",
+            "6": "A person works at a sewing machine in a black-and-white photograph.",
+            "7": "An adult and child stand beside the water near a weathered vertical post."
+          }
         }
       ]
     },
@@ -134,7 +489,52 @@
           "ext": "JPG",
           "url": "/journal/2026-02/malta/",
           "created_at": "2026-03-03T11:33:37+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-02/malta/previews/1-720-e3256eb42c02.webp 480w, /journal/2026-02/malta/previews/1-1080-e3256eb42c02.webp 720w, /journal/2026-02/malta/previews/1-1600-e3256eb42c02.webp 1066w"
+            },
+            "2": {
+              "width": 1365,
+              "height": 2048,
+              "srcset": "/journal/2026-02/malta/previews/2-720-81f1df4b58b1.webp 480w, /journal/2026-02/malta/previews/2-1080-81f1df4b58b1.webp 720w, /journal/2026-02/malta/previews/2-1600-81f1df4b58b1.webp 1066w"
+            },
+            "3": {
+              "width": 1451,
+              "height": 2048,
+              "srcset": "/journal/2026-02/malta/previews/3-720-4a832462b3e8.webp 510w, /journal/2026-02/malta/previews/3-1080-4a832462b3e8.webp 765w, /journal/2026-02/malta/previews/3-1600-4a832462b3e8.webp 1134w"
+            },
+            "4": {
+              "width": 1536,
+              "height": 2048,
+              "srcset": "/journal/2026-02/malta/previews/4-720-1097dc0ca13a.webp 540w, /journal/2026-02/malta/previews/4-1080-1097dc0ca13a.webp 810w, /journal/2026-02/malta/previews/4-1600-1097dc0ca13a.webp 1200w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1463,
+              "srcset": "/journal/2026-02/malta/previews/5-720-b974815e1816.webp 720w, /journal/2026-02/malta/previews/5-1080-b974815e1816.webp 1080w, /journal/2026-02/malta/previews/5-1600-b974815e1816.webp 1600w"
+            },
+            "6": {
+              "width": 1706,
+              "height": 1280,
+              "srcset": "/journal/2026-02/malta/previews/6-720-24657b198c86.webp 720w, /journal/2026-02/malta/previews/6-1080-24657b198c86.webp 1080w, /journal/2026-02/malta/previews/6-1600-24657b198c86.webp 1600w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2026-02/malta/previews/7-720-a418979b6888.webp 720w, /journal/2026-02/malta/previews/7-1080-a418979b6888.webp 1080w, /journal/2026-02/malta/previews/7-1600-a418979b6888.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "A person sits on the bow of a moored boat among crowded marina ropes and masts.",
+            "2": "A pale limestone sea arch rises above clear blue water.",
+            "3": "Two people stand at a sea-facing parapet framed by a large stone arch.",
+            "4": "A woman faces a blue harbour from a shaded stone opening.",
+            "5": "Two people stand behind a green railing against a warm stone wall.",
+            "6": "A dark cave opening frames sunlit rock and water.",
+            "7": "A silhouetted figure looks across a harbour towards colourful boats."
+          }
         }
       ]
     },
@@ -150,7 +550,52 @@
           "ext": "JPG",
           "url": "/journal/2026-01/tenerife-spain/",
           "created_at": "2026-02-03T20:45:13+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1529,
+              "srcset": "/journal/2026-01/tenerife-spain/previews/1-720-1c32f611da94.webp 720w, /journal/2026-01/tenerife-spain/previews/1-1080-1c32f611da94.webp 1080w, /journal/2026-01/tenerife-spain/previews/1-1600-1c32f611da94.webp 1600w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1368,
+              "srcset": "/journal/2026-01/tenerife-spain/previews/2-720-ab64b99d9f0c.webp 720w, /journal/2026-01/tenerife-spain/previews/2-1080-ab64b99d9f0c.webp 1080w, /journal/2026-01/tenerife-spain/previews/2-1600-ab64b99d9f0c.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 2878,
+              "srcset": "/journal/2026-01/tenerife-spain/previews/3-720-9d42200c580e.webp 512w, /journal/2026-01/tenerife-spain/previews/3-1080-9d42200c580e.webp 769w, /journal/2026-01/tenerife-spain/previews/3-1600-9d42200c580e.webp 1139w"
+            },
+            "4": {
+              "width": 2048,
+              "height": 1562,
+              "srcset": "/journal/2026-01/tenerife-spain/previews/4-720-c39109caec8a.webp 720w, /journal/2026-01/tenerife-spain/previews/4-1080-c39109caec8a.webp 1080w, /journal/2026-01/tenerife-spain/previews/4-1600-c39109caec8a.webp 1600w"
+            },
+            "5": {
+              "width": 2048,
+              "height": 1530,
+              "srcset": "/journal/2026-01/tenerife-spain/previews/5-720-db021e01b8d6.webp 720w, /journal/2026-01/tenerife-spain/previews/5-1080-db021e01b8d6.webp 1080w, /journal/2026-01/tenerife-spain/previews/5-1600-db021e01b8d6.webp 1600w"
+            },
+            "6": {
+              "width": 2048,
+              "height": 2717,
+              "srcset": "/journal/2026-01/tenerife-spain/previews/6-720-9954748adc95.webp 543w, /journal/2026-01/tenerife-spain/previews/6-1080-9954748adc95.webp 814w, /journal/2026-01/tenerife-spain/previews/6-1600-9954748adc95.webp 1206w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 2043,
+              "srcset": "/journal/2026-01/tenerife-spain/previews/7-720-e0ee68abe504.webp 720w, /journal/2026-01/tenerife-spain/previews/7-1080-e0ee68abe504.webp 1080w, /journal/2026-01/tenerife-spain/previews/7-1600-e0ee68abe504.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "Low clouds drift across a mountain ridge above a cluster of buildings.",
+            "2": "A face in soft focus inside a car, with a sunlit landscape beyond the side window.",
+            "3": "A sunlit yellow building is glimpsed through a narrow blurred foreground opening.",
+            "4": "A dark passage frames pedestrians and a bright blue sea beyond.",
+            "5": "A sailboat rests near the silhouette of a steep headland at sunset.",
+            "6": "A silhouetted figure stands by a multi-pane window reflecting warm evening light.",
+            "7": "A smiling woman is framed by blurred foreground objects and reflections."
+          }
         }
       ]
     },
@@ -166,7 +611,52 @@
           "ext": "jpg",
           "url": "/journal/2025-12/dingle-ireland/",
           "created_at": "2025-12-29T18:31:27+00:00",
-          "alts": {}
+          "images": {
+            "1": {
+              "width": 2048,
+              "height": 1428,
+              "srcset": "/journal/2025-12/dingle-ireland/previews/1-720-b368d9a6e826.webp 720w, /journal/2025-12/dingle-ireland/previews/1-1080-b368d9a6e826.webp 1080w, /journal/2025-12/dingle-ireland/previews/1-1600-b368d9a6e826.webp 1600w"
+            },
+            "2": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2025-12/dingle-ireland/previews/2-720-8f6b7bc2d0f7.webp 720w, /journal/2025-12/dingle-ireland/previews/2-1080-8f6b7bc2d0f7.webp 1080w, /journal/2025-12/dingle-ireland/previews/2-1600-8f6b7bc2d0f7.webp 1600w"
+            },
+            "3": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2025-12/dingle-ireland/previews/3-720-a8de87d85aa5.webp 720w, /journal/2025-12/dingle-ireland/previews/3-1080-a8de87d85aa5.webp 1080w, /journal/2025-12/dingle-ireland/previews/3-1600-a8de87d85aa5.webp 1600w"
+            },
+            "4": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2025-12/dingle-ireland/previews/4-720-0f0525b4300d.webp 720w, /journal/2025-12/dingle-ireland/previews/4-1080-0f0525b4300d.webp 1080w, /journal/2025-12/dingle-ireland/previews/4-1600-0f0525b4300d.webp 1600w"
+            },
+            "5": {
+              "width": 2005,
+              "height": 3007,
+              "srcset": "/journal/2025-12/dingle-ireland/previews/5-720-16d3d0c800bd.webp 480w, /journal/2025-12/dingle-ireland/previews/5-1080-16d3d0c800bd.webp 720w, /journal/2025-12/dingle-ireland/previews/5-1600-16d3d0c800bd.webp 1067w"
+            },
+            "6": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2025-12/dingle-ireland/previews/6-720-2ce94784c20a.webp 720w, /journal/2025-12/dingle-ireland/previews/6-1080-2ce94784c20a.webp 1080w, /journal/2025-12/dingle-ireland/previews/6-1600-2ce94784c20a.webp 1600w"
+            },
+            "7": {
+              "width": 2048,
+              "height": 1365,
+              "srcset": "/journal/2025-12/dingle-ireland/previews/7-720-3d76392e08e1.webp 720w, /journal/2025-12/dingle-ireland/previews/7-1080-3d76392e08e1.webp 1080w, /journal/2025-12/dingle-ireland/previews/7-1600-3d76392e08e1.webp 1600w"
+            }
+          },
+          "alts": {
+            "1": "Two small figures stand beside a coastal fence at a bend in a quiet road.",
+            "2": "Waves break against a sandy cove below steep grassy cliffs.",
+            "3": "A small distant boat crosses blue water beyond a rocky shore.",
+            "4": "Layers of coastal headlands sit beneath an orange and pink sunset.",
+            "5": "A dim pub interior with a polished bar, hanging glasses and warm lamps.",
+            "6": "A car side mirror reflects a sunset behind a road, with mountains beyond.",
+            "7": "Two people stand on a sandy cove near the foaming tide beneath dark rocks."
+          }
         }
       ]
     }
